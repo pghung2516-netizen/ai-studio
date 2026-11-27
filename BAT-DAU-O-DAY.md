@@ -1,6 +1,6 @@
 # 🎬 TTomorrow Studio — Hướng dẫn bắt đầu
 
-> 📋 **Danh sách đầy đủ mọi việc trợ lý làm được, kèm câu mẫu để nói theo:** mở file [NHUNG-VIEC-LAM-DUOC.md](NHUNG-VIEC-LAM-DUOC.md).
+> 📋 **Danh sách đầy đủ mọi việc trợ lý làm được, kèm câu mẫu để nói theo:** mở file **NHUNG-VIEC-LAM-DUOC.docx** (Word) hoặc [NHUNG-VIEC-LAM-DUOC.md](NHUNG-VIEC-LAM-DUOC.md).
 >
 > 💡 **Bản xem nhanh đẹp mắt:** Mở file [HUONG-DAN-NHANH.html](HUONG-DAN-NHANH.html) bằng trình duyệt để xem bản hướng dẫn minh họa trực quan, có sẵn nút bấm sao chép nhanh câu lệnh mẫu.
 
