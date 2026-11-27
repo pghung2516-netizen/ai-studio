@@ -45,6 +45,10 @@ assets/fonts/             Be Vietnam Pro (OFL) - font hiển thị đúng tiến
 | `video-remotion` | Hàng loạt video từ bảng dữ liệu (Remotion), cài ở `05-CONG-CU-THEM/remotion/` — giấy phép có điều kiện |
 | `video-giai-thich` | Hoạt hình giải thích (Manim 0.22.1, chạy qua `uv run --with`, không thêm vào pyproject) |
 | `openmontage` | Clip ngắn từ video dài, video người nói, học theo video mẫu — OpenMontage (AGPL-3.0) tải khi cần vào `05-CONG-CU-THEM/openmontage/` bằng `studio openmontage cai`, chỉ gọi công cụ offline qua `studio openmontage cong-cu` |
+| `video-mot-canh-may` | Video "một cú máy" (onetake) — tải khi cần vào `05-CONG-CU-THEM/onetake/` bằng `studio cong-cu cai onetake`, chạy qua `studio cong-cu chay onetake python …` |
+| `phim-phong-cach` | Phim 99 phong cách (Lemo-Opuscar) — `05-CONG-CU-THEM/lemo-opuscar/`, phong cách riêng của shop lưu ở `05-CONG-CU-THEM/lemo-my-styles/` |
+| `hoat-hinh-ve-tay` | Hoạt hình nhân vật vẽ tay (ClaudeAnimationBase) — mỗi video một bản sao ở `.cache/animation-work/` (`studio cong-cu ban-sao`) |
+| `broll-cat-dan` | B-roll cắt dán giấy — chỉ viết prompt (theo gbro-collage-broll), không gọi API |
 | `blender-3d` | Dựng 3D qua Blender MCP (mcp-for-blender 2.2.8, add-on kèm trong skill) |
 | `canvas-design`, `slack-gif-creator`, `skill-creator` | Skill gốc của Anthropic (Apache-2.0) |
 
@@ -54,7 +58,7 @@ Công cụ tạo ảnh/video AI chạy trên máy (nếu có) sẽ được ưu 
 
 ## 5. Thử nghiệm trên máy Mac của bạn
 Mọi lệnh `studio` chạy được trên Mac: `uv sync` rồi `uv run python -m studio kiem-tra`. Chỉ `CAI-DAT.bat`/`.ps1` là riêng Windows.
-Kiểm tra toàn bộ sau khi sửa code: `uv run python scripts/kiem-thu.py` (46 ca, ~1–2 phút, tự tạo file mẫu, báo cáo ở `.cache/kiem-thu/BAO-CAO.md`).
+Kiểm tra toàn bộ sau khi sửa code: `uv run python scripts/kiem-thu.py` (50 ca, ~1–2 phút, tự tạo file mẫu, báo cáo ở `.cache/kiem-thu/BAO-CAO.md`).
 Quy trình test trên Windows và gửi kết quả về Mac qua GitHub Issue: xem **`KIEM-THU.md`**.
 
 ## 6. Cập nhật cho người dùng
@@ -68,6 +72,12 @@ Quy trình test trên Windows và gửi kết quả về Mac qua GitHub Issue: x
 - `capcut-cat-thong-minh/scripts` — từ skill cộng đồng "capcut-smartcut" (gói "Bộ sưu tập kỹ năng Claude" trên Drive); đã rà soát mã: không gọi mạng, chỉ đọc/ghi thư mục dự án CapCut; bổ sung bước sao lưu. Tác giả gốc không ghi giấy phép → dùng nội bộ, không bán lại.
 - Thư viện prompt `04-THU-VIEN-PROMPT/` — **viết lại/tóm lược** từ các tài liệu tham khảo (quy trình AI tạo banner, người que, người mẫu bán hàng, nhân vật 3D; bộ 250 visual code; bộ prompt góc máy/ánh sáng/đồng nhất/quảng cáo Veo; prompt Nano Banana). Không chép nguyên văn ebook; ebook/PDF gốc không đưa vào repo.
 - **OpenMontage** (github.com/OpenMontageInc/OpenMontage, AGPL-3.0) — **không** nằm trong repo này; máy người dùng tự tải bản gốc (ghim commit `fecb9a1`) ở lần dùng đầu. Khi cài, `CLAUDE.md`/`AGENTS.md` của nó được đổi tên (`*.goc-openmontage.md`) để không lấn hướng dẫn tiếng Việt của workspace; ngoài ra không sửa mã. Đừng chép mã OpenMontage vào repo này hay bán kèm bản đã sửa.
+- **Công cụ thêm v1.5** — đều **không** nằm trong repo; `studio cong-cu cai <tên>` tải bản zip ghim commit từ GitHub vào `05-CONG-CU-THEM/<thư mục>/` (bảng `CONG_CU` trong `studio/cong_cu.py`). `CLAUDE.md` gốc của repo (nếu có) đổi tên `CLAUDE.goc.md`. Không chép mã của chúng vào repo này.
+  - **onetake** (github.com/feitangyuan/onetake, `4e024be`) — **PolyForm Noncommercial 1.0.0**: giấy phép cấm dùng thương mại; người quản lý đã quyết định vẫn dùng và tự chịu trách nhiệm (bản thương mại: onetake Pro, $79).
+  - **Lemo-Opuscar** (github.com/lemomo-ai/lemo-opuscar, `439b98a`) — code MIT; tài liệu/STYLE.md CC BY-NC 4.0 kèm quyền riêng: được dùng để làm phim kể cả thương mại, nhưng không được bán/đóng gói lại tài liệu. Phim làm ra thuộc người dùng. Ghi nguồn: "Lemo-Opuscar by Lemomo (LemoLab)", link repo + tên giấy phép. Không dùng Clawd, giao diện/logo hãng khác, 6 giọng đọc của phim mẫu.
+  - **ClaudeAnimationBase** (github.com/JohnHeibel/ClaudeAnimationBase, `0ac8bf2`) — MIT. Nhân vật Clawd thuộc Anthropic → skill bắt dùng linh vật riêng của shop.
+  - **gbro-collage-broll** (github.com/pyang5166/gbro-collage-broll, `a1a4ee2`) — MIT. Chỉ dùng quy trình + mẫu prompt; không chạy script gọi Gemini API.
+  - **HyperFrames** skill gốc (github.com/heygen-com/hyperframes, `113b4d8`, chỉ thư mục `skills/`) — Apache-2.0. Gói npm nâng lên `hyperframes@0.9.102`.
 - Các skill YouTube dùng dịch vụ Higgsfield (trả phí) trong gói skill Drive **không** đưa vào — có thể thêm sau bằng `them-cong-cu` nếu người dùng có tài khoản Higgsfield.
 
 ## 8. Đã kiểm thử
@@ -102,4 +112,8 @@ Quy trình test trên Windows và gửi kết quả về Mac qua GitHub Issue: x
   - Cách cài: tải zip theo commit + venv riêng. ffmpeg chép từ imageio-ffmpeg; ffprobe lấy từ ffprobe-static (kiểm tra sha512). Ghim thêm `av<19` vì faster-whisper lỗi với av 19, và cài `opencv-python-headless` để bám mặt.
   - Đã chạy thử trên Mac: cài ~1 phút / 531MB; nghe tiếng Việt, bỏ khoảng lặng (21,9 → 13,75 giây), khung dọc 1080×1920, phân tích video mẫu, chặn link/công cụ online.
   - Chưa test: Windows (mục G trong `KIEM-THU.md`), video thật có mặt người.
-
+- v1.5 (2026-11-27) — thêm 4 công cụ dựng video bằng code + nâng HyperFrames:
+  - Lệnh mới `studio cong-cu ds | trang-thai | cai | chay | ban-sao` (bộ cài chung `studio/cong_cu.py`; ffmpeg/ffprobe của workspace, Chromium dùng chung ở `.cache/playwright`).
+  - Skill mới: `video-mot-canh-may` (onetake), `phim-phong-cach` (Lemo-Opuscar), `hoat-hinh-ve-tay` (ClaudeAnimationBase), `broll-cat-dan` (gbro, chế độ viết prompt).
+  - `video-dong-html`: HyperFrames 0.9.39 → 0.9.102; thêm "làm video giống video mẫu" / "theo phong cách có sẵn" dựa trên skill gốc.
+  - Chưa test Windows: mục H trong `KIEM-THU.md`.

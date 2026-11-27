@@ -230,6 +230,7 @@ def danh_sach_ca(m: dict[str, Path]) -> list[tuple]:
         ("logo-video", ["logo", v, s(m["logo"])], kt_video(dai=8), 300, True),
         ("chu-video", ["chu", v, "--noi-dung", "Giảm giá 50% – Đặc biệt hôm nay!", "--tu", "0", "--den", "6"],
          kt_video(dai=8), 300, True),
+        ("chen-canh", ["chen-canh", v, vd, "--tu", "2", "--den", "5"], kt_video(dai=8, tieng=True), 300, True),
         ("khung-hinh", ["khung-hinh", v, "--so", "6", "--kiem-tra"], kt_file(".jpg"), 300, False),
         ("gif", ["gif", v, "--tu", "0", "--den", "2"], kt_file(".gif"), 300, False),
         ("anh-thanh-video", ["anh-thanh-video", s(m["anh"]), s(m["anh2"]), "--giay-moi-anh", "2",
@@ -269,6 +270,9 @@ def danh_sach_ca(m: dict[str, Path]) -> list[tuple]:
         ("openmontage-trang-thai", ["openmontage", "trang-thai"], None, 120, False),
         ("openmontage-chan-link (mong đợi mã 2)",
          ["openmontage", "cong-cu", "video_analyzer", '{"source": "https://example.com/v.mp4"}'], "MA2", 120, False),
+        ("cong-cu-ds", ["cong-cu", "ds"], None, 60, False),
+        ("cong-cu-trang-thai", ["cong-cu", "trang-thai", "lemo-opuscar"], None, 60, False),
+        ("cong-cu-chan-lenh-la (mong đợi mã 2)", ["cong-cu", "chay", "gbro", "rm", "-rf", "x"], "MA2", 60, False),
     ]
     if "giong" in m:
         ca.append(("phu-de-nghe (tiếng Anh)", ["phu-de", s(m["giong"]), "--ngon-ngu", "en", "--mo-hinh", "nhanh"],

@@ -109,14 +109,15 @@ def _nen_tang_ffprobe() -> str:
     return "linux/" + ("x64" if m in ("x86_64", "amd64") else "ia32")
 
 
-def _chuan_bi_bin() -> None:
-    BIN.mkdir(parents=True, exist_ok=True)
+def _chuan_bi_bin(bin_dir: Path = BIN) -> None:
+    """Đặt ffmpeg + ffprobe vào bin_dir (dùng chung cho các công cụ thêm, người dùng không phải cài)."""
+    bin_dir.mkdir(parents=True, exist_ok=True)
     import imageio_ffmpeg
 
-    ff = BIN / f"ffmpeg{EXE}"
+    ff = bin_dir / f"ffmpeg{EXE}"
     if not ff.exists():
         shutil.copy2(imageio_ffmpeg.get_ffmpeg_exe(), ff)
-    fp = BIN / f"ffprobe{EXE}"
+    fp = bin_dir / f"ffprobe{EXE}"
     if fp.exists():
         return
     tuong_doi = f"bin/{_nen_tang_ffprobe()}/ffprobe{EXE}"

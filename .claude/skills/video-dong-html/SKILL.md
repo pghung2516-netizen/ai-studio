@@ -1,6 +1,6 @@
 ---
 name: video-dong-html
-description: Tạo video chuyển động đồ họa từ con số 0 bằng code HTML + GSAP + three.js (HyperFrames) - video chữ chạy, intro/outro logo, video khuyến mãi/quảng cáo động, hiệu ứng 3D xoay sản phẩm, đếm số, bảng giá động. Dùng khi người dùng nói "làm video chữ chạy", "làm intro logo", "video động quảng cáo khuyến mãi", "video giảm giá 10 giây", "hiệu ứng 3D xoay sản phẩm", "motion graphics", "video không cần quay".
+description: Tạo video chuyển động đồ họa từ con số 0 bằng code HTML + GSAP + three.js (HyperFrames) - video chữ chạy, intro/outro logo, video khuyến mãi/quảng cáo động, hiệu ứng 3D xoay sản phẩm, đếm số, bảng giá động. Dùng khi người dùng nói "làm video chữ chạy", "làm intro logo", "video động quảng cáo khuyến mãi", "video giảm giá 10 giây", "hiệu ứng 3D xoay sản phẩm", "làm video giống video mẫu này", "làm theo phong cách explainer", "motion graphics", "video không cần quay".
 ---
 
 # Video động dựng từ HTML (HyperFrames)
@@ -26,7 +26,7 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) { winget install Open
 New-Item -ItemType Directory -Force 05-CONG-CU-THEM\hyperframes | Out-Null
 Set-Location 05-CONG-CU-THEM\hyperframes
 npm init -y
-npm install hyperframes@0.9.39 gsap@3.15.1 three@0.160.0 ffmpeg-static@5.3.0 ffprobe-static@3.1.0
+npm install hyperframes@0.9.102 gsap@3.15.1 three@0.160.0 ffmpeg-static@5.3.0 ffprobe-static@3.1.0
 npx hyperframes telemetry disable
 ```
 - Cần Node.js **22 trở lên** (`node -v`). `winget` có sẵn trên Windows 10/11; nếu không có → nhờ người dùng cài Node.js LTS từ nodejs.org (bấm Next hết).
@@ -34,7 +34,7 @@ npx hyperframes telemetry disable
 - Trình duyệt dựng hình: dùng Chrome/Edge có sẵn; nếu máy không có, lần render đầu HyperFrames tự tải Chromium (~150 MB, cần mạng).
 - Dung lượng ~530 MB. Từ sau đó **không cần mạng**.
 - Mac (người quản lý): cùng lệnh, thay bước winget bằng `brew install node`.
-- Phiên bản đã ghim (0.9.39 / gsap 3.15.1 / three 0.160.0). `three@0.160.0` cố ý: bản mới hơn không còn file `three.min.js` dạng script thường.
+- Phiên bản đã ghim (0.9.102 / gsap 3.15.1 / three 0.160.0). `three@0.160.0` cố ý: bản mới hơn không còn file `three.min.js` dạng script thường.
 
 ## 2. Quy trình làm việc
 1. **Mở hoặc tạo dự án**:
@@ -77,9 +77,40 @@ npx hyperframes telemetry disable
 - Hiệu ứng hay dùng: `back.out(2)` (nảy), `power3.out` (trượt mượt), `stagger` (chữ chạy lần lượt), `yoyo + repeat` (nhấp nháy/nhịp), `scale` + `opacity` (hiện dần). Mỗi cảnh 2–3 giây, 3 giây đầu phải có chữ chính (hook).
 - Cảnh báo `panel_out_of_canvas` (khối mờ tràn mép) là chủ ý, bỏ qua được. Lỗi (error) thì phải sửa.
 - Tra cứu thêm bằng máy: `node 05-CONG-CU-THEM/hyperframes/node_modules/hyperframes/bin/hyperframes.mjs docs gsap` (topics: gsap, data-attributes, compositions, rendering, troubleshooting).
-- Bộ skill chính hãng của HyperFrames (~450 khối dựng sẵn như chuyển cảnh, biểu đồ, bản đồ) cài bằng `npx hyperframes skills update` (cần mạng; người quản lý quyết định có cài hay không, mặc định không).
+- HyperFrames 0.9.102: dùng `lint` để kiểm tra tĩnh khi đang viết. Dùng `check` làm cổng cuối trước render. `check` gồm lint, lỗi chạy, bố cục, chuyển động, tương phản, độ hoàn thiện và âm thanh. `validate`, `inspect`, `layout` chỉ là tên cũ; không dùng cho quy trình mới.
+- Phần tử có thời gian phải có `class="clip"`, `data-start`, `data-duration`. `data-track-index` chỉ là làn hiển thị trong trình sửa; thứ tự vẽ do `z-index`. Đường dẫn tài nguyên là tương đối, không có dấu `/` ở đầu.
+- `xuat --nhanh` dùng chất lượng `draft`. `xuat` thường dùng mặc định `looks`. Bản 0.9.102 còn có `delivery`, các định dạng MP4/WebM/MOV/GIF/chuỗi PNG/HLS và tự giảm tải trên máy ít RAM.
 
-## 5. Lỗi thường gặp
+## 5. Skill gốc của HyperFrames (tham khảo)
+
+Bộ skill chính hãng đã có sẵn trong `05-CONG-CU-THEM/hyperframes-goc/skills/`. Không cài lại. Không chạy `skills update`. Chỉ đọc file phù hợp với việc đang làm.
+
+### Làm video giống video mẫu
+
+Dùng khi người dùng nói “làm video giống video này” hoặc “làm lại theo video mẫu”.
+
+- Đọc `reverse-any-video/SKILL.md`, `reverse-any-video/references/match.md` và `hyperframes/references/look.md`. Nếu video là hoạt hình, đọc thêm `reverse-any-video/references/animated.md`.
+- Chỉ học bố cục, nhịp cắt, thời lượng cảnh, cách chữ xuất hiện, tỉ lệ chữ, vai trò màu và kiểu chuyển cảnh. Ghi rõ phần nào đo được, phần nào chỉ ước lượng.
+- Viết nội dung mới. Dùng logo, ảnh, video, giọng và nhạc của người dùng hoặc tài nguyên hợp pháp đã có trong workspace. Không trích, chép, phát lại nội dung, nhạc, hình, khuôn mặt, giọng nói, logo hay tên chương trình của người khác.
+- Phân tích video mẫu bằng công cụ local. Trích khung ở mỗi nhịp cắt và hai phía chuyển cảnh. Dựng lại ngữ pháp hình ảnh bằng HTML, GSAP, three.js và tài nguyên mới. So khung ở các mốc chính; không nhắm sao chép từng pixel.
+- Bỏ qua `reverse-any-video/references/start.md` và `people.md`. Không dùng Reverse Pro, cloud render, HeyGen, đăng nhập, billing hay API trả phí.
+
+### Theo phong cách explainer có sẵn
+
+- Đọc `style-sampling/SKILL.md`, `style-sampling/references/remix.md` và `hyperframes/references/look.md`. Chỉ lấy cách chọn phong cách, lên kịch bản, storyboard, nhịp dựng và kiểm tra.
+- Có thể chọn: Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer hoặc 3D True Crime. Dùng chủ đề, thương hiệu, gương mặt, giọng và tài nguyên của người dùng.
+- Dựng offline từ HTML/GSAP/three.js, tài nguyên local và khối đã có. Tên phong cách chỉ là hướng thẩm mỹ. Không giả mạo tác giả gốc.
+- Không chạy `auth`, `billing`, `templates pull`, `media-use generate` hay cloud render. Các bộ template chính thức là tính năng Pro, không phải phần offline của skill này.
+
+### media-use chỉ local, miễn phí
+
+- Đọc `media-use/SKILL.md`, `media-use/references/local.md`, `media-use/references/resolve.md` và `media-use/references/setup-providers.md`. Khi cần màu/LUT, đọc thêm `grading.md`. Khi cần xử lý hình, đọc `media-treatments.md`.
+- Luôn dùng chế độ `--local-only`. Chỉ nhận file local, cache local và tài nguyên bundled. Không tìm hoặc tải tài nguyên trên mạng. Không gửi file, prompt, ảnh, video hay âm thanh ra ngoài máy.
+- Offline ngay: ffmpeg/ffprobe, kiểm tra file, cắt/ghép, chuẩn âm, dò nhịp, grade/LUT cốt lõi, `media-treatment`, `grade-compare`, cache local và SFX bundled.
+- Offline sau khi đã cài và lưu model: Parakeet hoặc whisper.cpp để chép lời, Kokoro để đọc giọng, công cụ xóa nền, mflux để tạo ảnh và LTX để tạo clip. Chỉ dùng nếu máy đã có sẵn; không tự tải model trong lúc làm video.
+- Cấm HeyGen, avatar, clone giọng, catalog online, Openverse, tìm logo trên web, API trả phí và mọi bước đăng nhập/gửi file lên mạng.
+
+## 6. Lỗi thường gặp
 | Hiện tượng | Cách xử lý (mình tự làm) |
 |---|---|
 | `node` không nhận / phiên bản < 22 | Cài lại Node LTS bằng winget (mục 1), mở cửa sổ mới |
@@ -104,7 +135,7 @@ npx hyperframes telemetry disable
 
 Telemetry: HyperFrames mặc định có thể gửi thống kê ẩn danh; script đã tắt (`HYPERFRAMES_NO_TELEMETRY=1`). Dựng hình chạy hoàn toàn trên máy, không gửi file lên web.
 
-## 6. Giấy phép (nhắc khi cần)
+## 7. Giấy phép (nhắc khi cần)
 - HyperFrames (HeyGen): Apache-2.0, dùng thương mại được, giữ thông báo bản quyền khi phân phối lại mã.
 - GSAP: giấy phép GSAP Standard "no charge" của GSAP/Webflow, miễn phí kể cả thương mại; chỉ cấm dùng để dựng sản phẩm cạnh tranh với chính công cụ no-code/animation của GSAP/Webflow. Video do người dùng làm ra không bị ràng buộc.
 - three.js: MIT. Be Vietnam Pro: OFL (`assets/fonts/OFL.txt`).

@@ -32,9 +32,12 @@ Chào bạn 👋 Mình là trợ lý sáng tạo. Bạn chỉ cần nói việc 
   • "Làm video chữ chạy khuyến mãi 10 giây" • "Làm intro logo"
   • "20 sản phẩm làm 20 video từ bảng giá"  • "Video hoạt hình giải thích 3 bước đặt hàng"
   • "Biểu đồ doanh thu chạy số"             • "Dựng ảnh 3D hộp sản phẩm / xoay 360°"
+  • "Video ra mắt sản phẩm liền một cú máy" • "Phim ngắn kiểu màu nước về shop"
+  • "Hoạt hình linh vật của shop"          • "Có những phong cách phim nào?"
 🤖 AI TẠO ẢNH / VIDEO
   • "Viết prompt để Gemini/ChatGPT tạo ảnh quảng cáo"
   • "Viết prompt Veo tạo video người mẫu mặc áo"
+  • "Làm cảnh minh họa cắt dán kiểu tạp chí cho câu nói này"
 ✍️ CONTENT
   • "Viết caption bán hàng"  • "Kịch bản video 30 giây"  • "Lịch đăng bài 1 tuần"
 🔎 NHẬN XÉT
@@ -55,4 +58,4 @@ Chào bạn 👋 Mình là trợ lý sáng tạo. Bạn chỉ cần nói việc 
 
 3. Nếu `01-DAU-VAO` đã có file → thêm 1 dòng: "Mình thấy trong Hộp thư đến đang có [số] file, ví dụ `tên-file`. Bạn muốn bắt đầu dự án mới với file này không?"
 4. Nếu bộ thương hiệu còn trống → thêm 1 dòng: "💡 Mẹo: dành 5 phút cho mình biết về shop/thương hiệu của bạn, content và thiết kế sẽ đúng 'chất' hơn. Gõ: **thiết lập thương hiệu**."
-5. Nếu `05-CONG-CU-THEM/DANH-SACH.md` có công cụ đã đăng ký **ngoài** các công cụ đã có trong menu (HyperFrames, Remotion, Manim, Blender, OpenMontage) → liệt kê thêm mục "🧩 CÔNG CỤ THÊM" với tên + 1 câu mô tả mỗi công cụ.
+5. Nếu `05-CONG-CU-THEM/DANH-SACH.md` có công cụ đã đăng ký **ngoài** các công cụ đã có trong menu (HyperFrames, Remotion, Manim, Blender, OpenMontage, onetake, Lemo-Opuscar, ClaudeAnimationBase, gbro) → liệt kê thêm mục "🧩 CÔNG CỤ THÊM" với tên + 1 câu mô tả mỗi công cụ.

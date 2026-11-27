@@ -95,5 +95,14 @@ Sau khi `CAI-DAT.bat` chạy xong, kiểm tra và ghi lại kèm ảnh chụp m�
 - Nói "bỏ khoảng lặng video này" → có bản ngắn hơn, không bị hụt chữ đầu câu.
 - Nói "làm video giống video mẫu này" với 1 video đã lưu về máy → có phần tóm tắt nhịp/cảnh bằng lời thường + 2–3 hướng làm.
 
+### H. Công cụ thêm v1.5 — test bằng hội thoại
+- Trước hết: `uv run python -m studio cong-cu ds`. Rồi cài lần lượt `cong-cu cai onetake | lemo-opuscar | animation-base | gbro | hyperframes-goc`. Ghi lại: thời gian, dung lượng, lỗi chứng chỉ/antivirus, Smart App Control có chặn `05-CONG-CU-THEM\<tên>\_bin\ffmpeg.exe` / `ffprobe.exe` hay Chromium trong `.cache\playwright` không.
+- **Lemo-Opuscar cần Git Bash** (`setup.sh` chạy bằng bash): kiểm tra `cong-cu cai lemo-opuscar` tìm được `C:\Program Files\Git\bin\bash.exe` (không được dùng bash của WSL). Đường dẫn workspace có dấu + khoảng trắng có làm hỏng `setup.sh` không.
+- Nói "làm video ra mắt sản phẩm liền một cú máy, 10 giây" → có video, Claude chạy bộ chấm liền mạch (verify) trước khi đưa.
+- Nói "phim ngắn 15 giây kiểu màu nước về shop" → Claude đưa 4–6 phong cách để chọn, báo trước 30–60 phút, ra video có phụ đề/chữ tiếng Việt đúng dấu, không dùng giọng đọc online.
+- Nói "hoạt hình linh vật của shop 5 giây" → Claude thiết kế linh vật riêng (không phải Clawd), ghi thời gian dựng mỗi khung trên máy không GPU rời (máy chậm thì phải tự bỏ nền màu nước).
+- Nói "làm cảnh minh họa cắt dán cho câu: …" → 3 cửa duyệt bằng nút bấm, ra file prompt ảnh + prompt video, không hỏi API key.
+- Nói "làm video giống video mẫu này" → video-dong-html (HyperFrames 0.9.102) vẫn dựng được mẫu `khuyen-mai-doc`.
+
 ## Script kiểm thử làm gì
-`scripts/kiem-thu.py` tự tạo file mẫu trong `.cache\kiem-thu\Mẫu thử có dấu\` (video ngang/dọc, nhạc, ảnh, logo, phụ đề tiếng Việt, giọng nói TTS tiếng Anh), chạy ~46 ca phủ mọi lệnh `studio`, kiểm tra mã thoát + độ dài + khung hình + có/không tiếng, rồi xuất `BAO-CAO.md` (gọn, chỉ in 15 dòng cuối của ca lỗi) và `_XEM-MAT.jpg`. Kết quả nằm trong `.cache\` (không lên git, không làm rối `02-THANH-PHAM`).
+`scripts/kiem-thu.py` tự tạo file mẫu trong `.cache\kiem-thu\Mẫu thử có dấu\` (video ngang/dọc, nhạc, ảnh, logo, phụ đề tiếng Việt, giọng nói TTS tiếng Anh), chạy ~50 ca phủ mọi lệnh `studio`, kiểm tra mã thoát + độ dài + khung hình + có/không tiếng, rồi xuất `BAO-CAO.md` (gọn, chỉ in 15 dòng cuối của ca lỗi) và `_XEM-MAT.jpg`. Kết quả nằm trong `.cache\` (không lên git, không làm rối `02-THANH-PHAM`).

@@ -130,6 +130,12 @@ def tao_parser() -> argparse.ArgumentParser:
     p.add_argument("--vi-tri", default="tren-phai", choices=VI_TRI)
     p.add_argument("--ti-le", type=float, default=0.15, help="logo rộng bằng bao nhiêu phần khung (0.15 = 15%%)")
     p.add_argument("--do-mo", type=float, default=0.9, help="độ rõ của logo 0-1")
+    p = L("chen-canh", video.lenh_chen_canh, "Chèn 1 cảnh minh họa (B-roll) đè lên hình video chính, giữ nguyên tiếng gốc")
+    p.add_argument("video", help="video chính (giữ tiếng)")
+    p.add_argument("canh", help="cảnh chèn vào (tiếng của cảnh bị bỏ)")
+    p.add_argument("--tu", required=True, help="chèn từ giây thứ... (vd 12.5 hoặc 0:12.5)")
+    p.add_argument("--den", help="đến giây thứ... (mặc định: hết cảnh chèn)")
+    p.add_argument("--kieu", default="cat", choices=["cat", "vua", "nen-mo"], help="cảnh khác khung thì: cat | vua | nen-mo")
     p = L("chu", video.lenh_chu, "Chèn dòng chữ tiếng Việt vào video (có thể chỉ hiện trong 1 khoảng thời gian)")
     p.add_argument("video")
     p.add_argument("--noi-dung", required=True)
@@ -230,6 +236,30 @@ def tao_parser() -> argparse.ArgumentParser:
     p = om_sub.add_parser("chay", help="Chạy python trong môi trường OpenMontage", prefix_chars="\0")
     p.add_argument("tham_so", nargs=argparse.REMAINDER)
     p.set_defaults(ham=openmontage.lenh_chay)
+
+    # --- Công cụ thêm dựng video bằng code (onetake, Lemo-Opuscar, ClaudeAnimationBase, gbro, HyperFrames gốc)
+    from . import cong_cu
+
+    p_cc = sub.add_parser("cong-cu", help="Công cụ thêm: onetake, lemo-opuscar, animation-base, gbro, hyperframes-goc",
+                          description="Công cụ thêm dựng video bằng code (tải ở lần dùng đầu)")
+    cc_sub = p_cc.add_subparsers(dest="lenh_cc", metavar="<ds | trang-thai | cai | ban-sao | chay>")
+    p = cc_sub.add_parser("ds", help="Danh sách công cụ thêm và đã cài chưa")
+    p.set_defaults(ham=cong_cu.lenh_ds)
+    p = cc_sub.add_parser("trang-thai", help="Xem 1 công cụ đã cài chưa")
+    p.add_argument("ten", nargs="?", choices=list(cong_cu.CONG_CU))
+    p.set_defaults(ham=cong_cu.lenh_trang_thai)
+    p = cc_sub.add_parser("cai", help="Tải và cài 1 công cụ (chỉ lần đầu)")
+    p.add_argument("ten", choices=list(cong_cu.CONG_CU))
+    p.add_argument("--cai-lai", action="store_true", help="tải lại từ đầu")
+    p.set_defaults(ham=cong_cu.lenh_cai)
+    p = cc_sub.add_parser("ban-sao", help="Tạo bản sao bộ hoạt hình để làm 1 video: ban-sao animation-base <tên>")
+    p.add_argument("ten", choices=["animation-base"])
+    p.add_argument("ten_viec", help="tên ngắn không dấu cho video, vd meo-ban-tra-sua")
+    p.set_defaults(ham=cong_cu.lenh_ban_sao)
+    p = cc_sub.add_parser("chay", help="Chạy python/node/bash trong môi trường 1 công cụ: chay <tên> [--cd | --trong <thư mục>] <lệnh…>",
+                          prefix_chars="\0")
+    p.add_argument("tham_so", nargs=argparse.REMAINDER)
+    p.set_defaults(ham=cong_cu.lenh_chay)
 
     # --- CapCut
     p = L("capcut-sao-luu", doctor.lenh_capcut_sao_luu, "Sao lưu 1 dự án CapCut trước khi cho Claude sửa")

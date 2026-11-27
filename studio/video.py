@@ -261,6 +261,29 @@ def lenh_logo(a) -> None:
     ket_qua(out)
 
 
+def lenh_chen_canh(a) -> None:
+    """Chèn 1 cảnh (B-roll) đè lên hình video chính trong 1 khoảng thời gian, GIỮ NGUYÊN tiếng của video chính."""
+    p = _video(a.video)
+    canh = _video(a.canh)
+    info, ic = doc_thong_tin(p), doc_thong_tin(canh)
+    bd = thoi_gian(a.tu) or 0.0
+    if bd >= info.thoi_luong:
+        raise LoiNguoiDung(f"Mốc bắt đầu {dinh_dang_tg(bd)} nằm ngoài video (dài {dinh_dang_tg(info.thoi_luong)}).")
+    kt = thoi_gian(a.den) if a.den else bd + ic.thoi_luong
+    kt = min(kt, bd + ic.thoi_luong, info.thoi_luong)
+    if kt <= bd:
+        raise LoiNguoiDung("Mốc kết thúc phải sau mốc bắt đầu.")
+    fps = info.fps or 30
+    loc = (f"[1:v]trim=duration={kt - bd:.3f},setpts=PTS-STARTPTS+{bd:.3f}/TB,fps={fps:g}[bt];"
+           + loc_khung(info.rong, info.cao, a.kieu, "bt", "b")
+           + f";[0:v][b]overlay=0:0:enable='between(t,{bd:.3f},{kt:.3f})':eof_action=pass[v]")
+    maps = ["-map", "[v]"] + (["-map", "0:a"] if info.co_tieng else [])
+    out = file_ra(p, "chen-canh", ".mp4")
+    chay_ffmpeg(["-i", str(p), "-i", str(canh), "-filter_complex", loc, *maps, *MA_HOA, str(out)],
+                mo_ta="Chèn cảnh minh họa vào video")
+    ket_qua(out, tu=dinh_dang_tg(bd), den=dinh_dang_tg(kt))
+
+
 def _anh_chu_tam(text: str, rong: int, cao: int, a, thu_muc: Path, ten: str) -> Path:
     co = a.co_chu or max(24, int(min(rong, cao) * {"nho": 0.045, "vua": 0.065, "lon": 0.09}[a.co]))
     nen = (*mau_rgb(a.mau_nen), int(255 * a.do_mo_nen)) if a.mau_nen else None

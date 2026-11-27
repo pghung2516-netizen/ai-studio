@@ -61,10 +61,11 @@ uv run python -m studio <lệnh> --help      # xem tùy chọn chi tiết
 |---|---|
 | Hệ thống | `kiem-tra`, `tai-mo-hinh`, `danh-sach`, `thong-tin <file/thư mục>`, `tim-file-moi`, `don-dep` |
 | Dự án | `du-an moi "<tên>" [file…] [--lay-hop-thu]`, `du-an them`, `du-an ds`, `du-an xem`, `du-an ghi "<dự án>" "<nội dung>"`, `du-an chot "<dự án>" <file> --ten "<nhãn>" [--ghi-chu "…"]` |
-| Video | `cat`, `ghep`, `khung` (9:16/16:9/1:1/4:5), `nen`, `toc-do`, `nhac`, `chuan-am`, `tat-tieng`, `tach-am`, `xoay`, `logo`, `chu`, `khung-hinh`, `gif`, `anh-thanh-video` |
+| Video | `cat`, `ghep`, `khung` (9:16/16:9/1:1/4:5), `nen`, `toc-do`, `nhac`, `chuan-am`, `tat-tieng`, `tach-am`, `xoay`, `logo`, `chu`, `chen-canh` (B-roll đè hình, giữ tiếng), `khung-hinh`, `gif`, `anh-thanh-video` |
 | Phụ đề | `phu-de` (nghe → .srt + .txt, `--dot-vao` để đốt luôn), `dot-phu-de` (đốt .srt đã sửa) |
 | Ảnh | `doi-co` (theo kênh: shopee, tiktok, youtube-thumbnail, facebook-post...), `xoa-nen`, `chu-anh`, `nen-anh`, `ghep-anh` (lưới / trước-sau), `doi-dinh-dang` (HEIC→JPG...) |
 | CapCut | `capcut-sao-luu` (luôn chạy trước khi sửa dự án CapCut) |
+| Công cụ thêm | `cong-cu ds`, `cong-cu cai <tên>`, `cong-cu chay <tên> …`, `cong-cu ban-sao animation-base <tên>` (onetake, lemo-opuscar, animation-base, gbro, hyperframes-goc) |
 
 Các skill trong `.claude/skills/` hướng dẫn chi tiết từng loại việc — **đọc skill tương ứng trước khi làm**.
 
@@ -74,10 +75,14 @@ Các skill trong `.claude/skills/` hướng dẫn chi tiết từng loại việ
 |---|---|---|
 | Sửa video quay thật, ảnh thật | `sua-video`, `sua-anh`, `phu-de` | `studio` (ffmpeg) — luôn ưu tiên, nhẹ nhất |
 | Video từ vài tấm ảnh | `video-tu-anh` | `studio anh-thanh-video` |
-| Video động 1 cái: chữ chạy, intro logo, quảng cáo khuyến mãi, 3D xoay nhẹ | `video-dong-html` | HyperFrames + GSAP + three.js (mặc định cho đồ họa chuyển động) |
+| Video động 1 cái: chữ chạy, intro logo, quảng cáo khuyến mãi, 3D xoay nhẹ; làm video giống video mẫu | `video-dong-html` | HyperFrames + GSAP + three.js (mặc định cho đồ họa chuyển động) |
 | Nhiều video cùng mẫu từ bảng dữ liệu (mỗi sản phẩm 1 video), mẫu thương hiệu dùng lại | `video-remotion` | Remotion — **nhắc giấy phép 1 lần**: công ty từ 4 người phải mua |
 | Giải thích bằng hoạt hình: sơ đồ, các bước, biểu đồ chạy số, công thức | `video-giai-thich` | Manim |
 | Cắt livestream/video dài thành nhiều clip ngắn, làm gọn video người nói (bỏ khoảng lặng, khung dọc bám mặt), học theo video mẫu | `openmontage` | OpenMontage (offline, tải ~700MB lần đầu) + `studio` |
+| Video ra mắt / giới thiệu sản phẩm, app "một cú máy liền mạch, không giống slide", demo app dựng lại từ ảnh chụp màn hình | `video-mot-canh-may` | onetake (tải ~500MB lần đầu) |
+| Phim ngắn theo **phong cách nghệ thuật** (màu nước, sơn dầu, khắc gỗ, neon, tháo rời sản phẩm… 99 kiểu), kể chuyện thương hiệu | `phim-phong-cach` | Lemo-Opuscar (tải ~600MB lần đầu, mỗi phim 30–60 phút) |
+| Hoạt hình **nhân vật vẽ tay** / linh vật của shop có cảm xúc, diễn cảnh | `hoat-hinh-ve-tay` | ClaudeAnimationBase (p5.brush) — dùng linh vật riêng của shop, không dùng nhân vật Clawd |
+| Cảnh minh họa (B-roll) cắt dán giấy kiểu tạp chí cho từng câu nói | `broll-cat-dan` | Viết prompt để dán vào Gemini/Flow (theo gbro-collage-broll) + `studio` ghép |
 | Cảnh 3D thật, ảnh/video sản phẩm 3D xoay 360° | `blender-3d` | Blender qua MCP (cần cài Blender, người dùng bấm "Connect") |
 
 Các công cụ này cần cài thêm ở **lần dùng đầu** (Node.js / Blender, vài trăm MB) — skill tự kiểm tra và hướng dẫn. Báo trước người dùng "lần đầu cần tải thêm khoảng X phút". Video dựng xong vẫn có thể hậu kỳ bằng `studio` (nhạc, phụ đề, logo, nén).
