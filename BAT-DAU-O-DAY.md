@@ -1,5 +1,7 @@
 # 🎬 TTomorrow Studio — Hướng dẫn bắt đầu
 
+> 📋 **Danh sách đầy đủ mọi việc trợ lý làm được, kèm câu mẫu để nói theo:** mở file [NHUNG-VIEC-LAM-DUOC.md](NHUNG-VIEC-LAM-DUOC.md).
+>
 > 💡 **Bản xem nhanh đẹp mắt:** Mở file [HUONG-DAN-NHANH.html](HUONG-DAN-NHANH.html) bằng trình duyệt để xem bản hướng dẫn minh họa trực quan, có sẵn nút bấm sao chép nhanh câu lệnh mẫu.
 
 TTomorrow Studio biến **Claude** (Claude Code trong Antigravity / VS Code, hoặc ứng dụng Claude Desktop) thành trợ lý cá nhân giúp bạn dựng video TikTok, xóa nền ảnh sản phẩm và viết bài bán hàng. Bạn **chỉ cần nói chuyện bằng tiếng Việt hằng ngày** — không cần biết lập trình hay kỹ thuật máy tính.
