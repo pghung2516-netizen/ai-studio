@@ -104,5 +104,10 @@ Sau khi `CAI-DAT.bat` chạy xong, kiểm tra và ghi lại kèm ảnh chụp m�
 - Nói "làm cảnh minh họa cắt dán cho câu: …" → 3 cửa duyệt bằng nút bấm, ra file prompt ảnh + prompt video, không hỏi API key.
 - Nói "làm video giống video mẫu này" → video-dong-html (HyperFrames 0.9.102) vẫn dựng được mẫu `khuyen-mai-doc`.
 
+### I. Phong cách edit + bộ hiệu ứng v1.6 — script + hội thoại
+- Script (`scripts/kiem-thu.py`) đã có thêm ca cho `loc-mau`, `zoom-nhan`, `thanh-tien-do`, `chia-doi`, `doi-nhip`, `do-nhip`, `ghep-theo-nhip`, `am-hieu-ung`, `tao-am`, phụ đề `karaoke`/`vang-dam`/`nen-mau`/`--tu-khoa`, `--vung-an-toan` (Mac: 118/118). Trên Windows chú ý: đường dẫn có dấu + khoảng trắng trong `chia-doi --nhan`, file `.ass` karaoke, `.tu.json`.
+- Nói "edit video bán áo này theo trend TikTok cho cuốn" → Claude đọc skill `phong-cach-edit`, đưa 2–3 công thức bằng nút bấm, làm đúng cấu trúc giây. Xem `_TONG-HOP.jpg`: chữ/logo/phụ đề **không đè nhau** và nằm trong vùng an toàn (không bị giỏ hàng/nút tim che).
+- Nói "ghép mấy clip này theo nhịp nhạc" và "thêm tiếng vút mỗi lần chuyển cảnh" → nghe thử: cắt có khớp phách, âm có đúng chỗ.
+
 ## Script kiểm thử làm gì
 `scripts/kiem-thu.py` tự tạo file mẫu trong `.cache\kiem-thu\Mẫu thử có dấu\` (video ngang/dọc, nhạc, ảnh, logo, phụ đề tiếng Việt, giọng nói TTS tiếng Anh), chạy ~50 ca phủ mọi lệnh `studio`, kiểm tra mã thoát + độ dài + khung hình + có/không tiếng, rồi xuất `BAO-CAO.md` (gọn, chỉ in 15 dòng cuối của ca lỗi) và `_XEM-MAT.jpg`. Kết quả nằm trong `.cache\` (không lên git, không làm rối `02-THANH-PHAM`).

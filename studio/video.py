@@ -10,7 +10,7 @@ from PIL import Image
 
 from .common import (ANH_EXT, AM_THANH_EXT, VIDEO_EXT, LoiNguoiDung, bao, chay_ffmpeg, dinh_dang_tg, doc_thong_tin,
                      file_ra, kich_thuoc_ti_le, ket_qua, liet_ke, mau_rgb, thoi_gian, tim_file)
-from .image import mo_anh, toa_do, ve_khoi_chu
+from .image import dung_vung_an_toan, le_an_toan, mo_anh, toa_do, ve_khoi_chu
 
 MA_HOA = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
           "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart"]
@@ -253,7 +253,15 @@ def lenh_logo(a) -> None:
     lg = mo_anh(logo)
     lw = chan(info.rong * a.ti_le)
     lh = chan(lg.height * lw / lg.width)
-    x, y = toa_do(info.rong, info.cao, lw, lh, a.vi_tri, int(min(info.rong, info.cao) * 0.03))
+    w, h = info.rong, info.cao
+    le = int(min(w, h) * 0.03)
+    che_do = getattr(a, "vung_an_toan", "chung")
+    tren, duoi, trai, phai = le_an_toan(w, h, che_do, le)
+    if dung_vung_an_toan(w, h, che_do):
+        tren = max(tren, round(h * 0.14))
+        if a.vi_tri.startswith("tren-"):
+            phai = round(w * 0.06)
+    x, y = toa_do(w, h, lw, lh, a.vi_tri, le, (tren, duoi, trai, phai))
     loc = f"[1:v]scale={lw}:{lh},format=rgba,colorchannelmixer=aa={a.do_mo}[lg];[0:v][lg]overlay={x}:{y}[v]"
     maps = ["-map", "[v]"] + (["-map", "0:a"] if info.co_tieng else [])
     out = file_ra(p, "logo", ".mp4")
@@ -284,22 +292,35 @@ def lenh_chen_canh(a) -> None:
     ket_qua(out, tu=dinh_dang_tg(bd), den=dinh_dang_tg(kt))
 
 
-def _anh_chu_tam(text: str, rong: int, cao: int, a, thu_muc: Path, ten: str) -> Path:
+def _anh_chu_tam(text: str, rong: int, cao: int, a, out: Path, le: int) -> tuple[int, int]:
+    """Vẽ chữ vào PNG và trả tọa độ đặt chính khối chữ đó lên video."""
     co = a.co_chu or max(24, int(min(rong, cao) * {"nho": 0.045, "vua": 0.065, "lon": 0.09}[a.co]))
     nen = (*mau_rgb(a.mau_nen), int(255 * a.do_mo_nen)) if a.mau_nen else None
-    lop = ve_khoi_chu(text, int(rong * 0.88), co, mau_rgb(a.mau), mau_rgb(a.mau_vien), nen=nen)
-    out = thu_muc / ten
+    che_do = getattr(a, "vung_an_toan", "chung")
+    le4 = le_an_toan(rong, cao, che_do, le)
+    tren, duoi, trai, phai = le4
+    an_toan = dung_vung_an_toan(rong, cao, che_do)
+    if an_toan and a.vi_tri in ("tren", "tren-trai"):
+        # Chừa góc trên-phải cho logo (`logo --vi-tri tren-phai` nằm cùng hàng, từ ~80% chiều rộng)
+        phai = max(phai, round(rong * 0.22))
+        le4 = (tren, duoi, trai, phai)
+    rong_chu = rong - trai - phai if an_toan else int(rong * 0.88)
+    lop = ve_khoi_chu(text, rong_chu, co, mau_rgb(a.mau), mau_rgb(a.mau_vien), nen=nen)
+    if an_toan:
+        cao_chu = cao - tren - duoi
+        if a.vi_tri in ("giua", "trai", "phai"):
+            cao_chu = cao - 2 * max(tren, duoi)
+        lop.thumbnail((rong_chu, cao_chu), Image.Resampling.LANCZOS)
     lop.save(out)
-    return out
+    return toa_do(rong, cao, *lop.size, a.vi_tri, le, le4)
 
 
 def lenh_chu(a) -> None:
     p = _video(a.video)
     info = doc_thong_tin(p)
     with tempfile.TemporaryDirectory() as td:
-        png = _anh_chu_tam(a.noi_dung, info.rong, info.cao, a, Path(td), "chu.png")
-        lw, lh = Image.open(png).size
-        x, y = toa_do(info.rong, info.cao, lw, lh, a.vi_tri, int(min(info.rong, info.cao) * 0.06))
+        png = Path(td) / "chu.png"
+        x, y = _anh_chu_tam(a.noi_dung, info.rong, info.cao, a, png, int(min(info.rong, info.cao) * 0.06))
         bd = thoi_gian(a.tu) or 0.0
         kt = thoi_gian(a.den) or info.thoi_luong
         loc = f"[0:v][1:v]overlay={x}:{y}:enable='between(t,{bd:.3f},{kt:.3f})'[v]"
@@ -405,9 +426,8 @@ def lenh_anh_thanh_video(a) -> None:
             nhan = f"z{i}" if i < len(chu_ds) and chu_ds[i] else f"s{i}"
             loc.append(f"[k{i}]{zp},trim=duration={D + T:.3f},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[{nhan}]")
             if nhan.startswith("z"):
-                png = _anh_chu_tam(chu_ds[i], w, h, a, td, f"chu{i}.png")
-                lw, lh = Image.open(png).size
-                x, y = toa_do(w, h, lw, lh, a.vi_tri, int(min(w, h) * 0.08))
+                png = td / f"chu{i}.png"
+                x, y = _anh_chu_tam(chu_ds[i], w, h, a, png, int(min(w, h) * 0.08))
                 args += ["-i", str(png)]
                 loc.append(f"[z{i}][{so_vao}:v]overlay={x}:{y},format=yuv420p[s{i}]")
                 so_vao += 1

@@ -9,11 +9,16 @@ import sys
 import traceback
 
 from .common import LoiNguoiDung, bat_utf8
+from .image import them_vung_an_toan
 
 VI_TRI = ["tren", "giua", "duoi", "trai", "phai", "tren-trai", "tren-phai", "duoi-trai", "duoi-phai"]
+# Module lệnh mở rộng (studio/<tên>.py, có hàm them_lenh). Thiếu file thì bỏ qua.
+MO_RONG = ["hieu_ung", "bo_cuc", "nhip", "am_thanh"]
 
 
-def _chu_opts(p: argparse.ArgumentParser, vi_tri_mac_dinh: str) -> None:
+def _chu_opts(p: argparse.ArgumentParser, vi_tri_mac_dinh: str, *, video: bool = True) -> None:
+    if video:
+        them_vung_an_toan(p)
     p.add_argument("--vi-tri", default=vi_tri_mac_dinh, choices=VI_TRI)
     p.add_argument("--co", default="vua", choices=["nho", "vua", "lon"], help="cỡ chữ")
     p.add_argument("--co-chu", type=int, help="cỡ chữ chính xác theo pixel (ghi đè --co)")
@@ -125,6 +130,7 @@ def tao_parser() -> argparse.ArgumentParser:
     p.add_argument("video")
     p.add_argument("--huong", required=True, choices=["phai", "trai", "180", "lat-ngang", "lat-doc"])
     p = L("logo", video.lenh_logo, "Chèn logo/watermark vào video, ảnh, hoặc cả thư mục ảnh")
+    them_vung_an_toan(p)
     p.add_argument("file")
     p.add_argument("logo", help="file logo (nên là PNG nền trong suốt)")
     p.add_argument("--vi-tri", default="tren-phai", choices=VI_TRI)
@@ -166,12 +172,21 @@ def tao_parser() -> argparse.ArgumentParser:
 
     # --- phụ đề
     def _pd_style(p):
-        p.add_argument("--kieu", default="tiktok", choices=["tiktok", "don-gian", "hop-den", "trang-den"])
+        them_vung_an_toan(p)
+        p.add_argument(
+            "--kieu", default="tiktok",
+            choices=subtitle.KIEU,
+            help="kiểu chữ; riêng karaoke dùng <tên>.tu.json cạnh .srt nếu có, không có thì chia thời gian câu theo số ký tự của mỗi từ",
+        )
         p.add_argument("--vi-tri", default="duoi", choices=["duoi", "giua", "tren"])
         p.add_argument("--co", default="vua", choices=["nho", "vua", "lon"])
         p.add_argument("--in-hoa", action="store_true", help="viết HOA toàn bộ phụ đề")
+        p.add_argument("--tu-khoa", help="danh sách từ/cụm từ nhấn màu, ngăn bằng dấu phẩy (vd: 'giảm giá, miễn phí, hôm nay')")
+        p.add_argument("--mau-nhan", default="#FFD400", help="màu nhấn từ khóa hoặc chữ sáng karaoke (mặc định #FFD400)")
+        p.add_argument("--mau-nen", default="#E53935", help="màu hộp nền thương hiệu khi dùng --kieu nen-mau (mặc định #E53935)")
 
-    p = L("phu-de", subtitle.lenh_phu_de, "Nghe giọng nói → file phụ đề .srt (+ lời thoại .txt), có thể đốt luôn vào video")
+    p = L("phu-de", subtitle.lenh_phu_de,
+          "Nghe giọng nói → file phụ đề .srt (+ lời thoại .txt, mốc từng từ .tu.json), có thể đốt luôn vào video")
     p.add_argument("video")
     p.add_argument("--ngon-ngu", default="vi", help="vi | en | tu-dong ...")
     p.add_argument("--mo-hinh", default="vua", help="nhanh | vua | chuan | tot-nhat (càng tốt càng chậm)")
@@ -200,7 +215,7 @@ def tao_parser() -> argparse.ArgumentParser:
     p.add_argument("anh")
     p.add_argument("--noi-dung", required=True)
     p.add_argument("--dinh-dang", choices=["jpg", "png", "webp"])
-    _chu_opts(p, "duoi")
+    _chu_opts(p, "duoi", video=False)
     p = L("nen-anh", image.lenh_nen_anh, "Nén/thu nhỏ ảnh cho nhẹ - nhận cả thư mục")
     p.add_argument("anh")
     p.add_argument("--dinh-dang", default="jpg", choices=["jpg", "webp", "png"])
@@ -264,6 +279,17 @@ def tao_parser() -> argparse.ArgumentParser:
     # --- CapCut
     p = L("capcut-sao-luu", doctor.lenh_capcut_sao_luu, "Sao lưu 1 dự án CapCut trước khi cho Claude sửa")
     p.add_argument("du_an", help="tên (hoặc 1 phần tên) dự án CapCut")
+
+    # --- Lệnh mở rộng: mỗi module trong MO_RONG có hàm them_lenh(L, vi_tri) tự khai báo lệnh của nó
+    import importlib
+    for ten_mo_dun in MO_RONG:
+        try:
+            mo_dun = importlib.import_module(f".{ten_mo_dun}", __package__)
+        except ModuleNotFoundError as e:
+            if e.name != f"{__package__}.{ten_mo_dun}":
+                raise
+            continue
+        mo_dun.them_lenh(L, VI_TRI)
     return ap
 
 

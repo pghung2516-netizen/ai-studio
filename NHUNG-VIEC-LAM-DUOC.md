@@ -35,13 +35,21 @@ Video quay bằng điện thoại hay máy quay đều được.
 | Đổi khung dọc / ngang / vuông | *"Đổi sang video dọc cho TikTok"*, *"Làm bản vuông đăng Facebook"* |
 | Nén nhẹ để gửi đi | *"Nén nhẹ để gửi Zalo"* |
 | Tua nhanh / chậm | *"Tua nhanh gấp đôi đoạn này"*, *"Làm chậm đoạn rót nước"* |
+| Nhanh – chậm mượt trong cùng một đoạn | *"Đoạn đầu tua nhanh, khúc giữa làm chậm lại rồi nhanh tiếp"* |
+| Chỉnh màu cho đẹp, đồng bộ (ấm áp, trong trẻo, màu phim…) | *"Chỉnh màu video cho ấm áp hơn"*, *"Chỉnh màu đồng bộ cho cả bộ ảnh này"* |
+| Phóng to nhẹ nhấn mạnh khoảnh khắc đắt | *"Phóng nhẹ vào lúc mình đưa sản phẩm lên ở giây thứ 3 và giây thứ 10"* |
+| Thêm thanh chạy thời gian ở mép video | *"Thêm thanh chạy thời gian màu vàng ở mép trên video"* |
+| Chia đôi màn hình so sánh trước – sau hoặc hai mẫu | *"Chia đôi màn hình trên – dưới so sánh Trước và Sau"* |
+| Ghép nhiều clip tự cắt khớp theo nhịp nhạc | *"Ghép mấy đoạn quay khai trương này theo đúng nhịp bài nhạc"* |
 | Thêm nhạc nền | *"Thêm nhạc nền nhẹ nhàng"* (dùng nhạc bạn có quyền dùng) |
+| Thêm tiếng vút chuyển cảnh, tiếng bật, chuông, tiếng tiền (không lo bản quyền) | *"Thêm tiếng vút mỗi khi chuyển cảnh"*, *"Chèn tiếng tiền lúc hiện giá"* |
 | Âm thanh to nhỏ đều nhau | *"Chỉnh âm lượng cho đều"* |
 | Tắt tiếng / lấy riêng tiếng | *"Bỏ tiếng gốc"*, *"Tách tiếng ra file nhạc"* |
 | Xoay video bị ngược | *"Xoay video sang phải"* |
 | Chèn logo, chèn chữ | *"Chèn logo shop góc trên"*, *"Thêm chữ Giảm 50% ở 3 giây đầu"* |
 | Chèn cảnh minh họa đè lên hình (vẫn giữ tiếng nói) | *"Chèn cảnh này vào giây thứ 12"* |
 | Làm ảnh động GIF | *"Làm GIF từ đoạn này"* |
+| Edit theo trend TikTok, theo phong cách riêng của shop | *"Edit video này theo trend TikTok cho cuốn"*, *"Video bán hàng này nên edit kiểu nào?"*, *"Làm video khai trương kiểu sôi động"* |
 
 ---
 
@@ -63,6 +71,8 @@ Video quay bằng điện thoại hay máy quay đều được.
 | Bạn muốn | Câu mẫu |
 |---|---|
 | Phụ đề tiếng Việt chạy trên video (kiểu TikTok) | *"Làm phụ đề tiếng Việt cho video"* |
+| Phụ đề chữ sáng dần từng chữ theo lời nói | *"Làm phụ đề chữ sáng theo từng chữ mình đọc"* |
+| Tô màu nổi bật từ khóa / nền màu thương hiệu | *"Tô màu vàng nổi bật chữ 'giảm giá' và 'miễn phí' trong phụ đề"*, *"Đổi nền phụ đề sang màu đỏ của shop"* |
 | Sửa chính tả phụ đề | *"Sửa lại chữ 'áo thung' thành 'áo thun'"* |
 | Chép lời video thành văn bản | *"Chép lời video này ra giúp mình"* |
 | Phụ đề ngôn ngữ khác | *"Làm phụ đề tiếng Anh"* |

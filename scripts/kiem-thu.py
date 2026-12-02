@@ -277,6 +277,13 @@ def danh_sach_ca(m: dict[str, Path]) -> list[tuple]:
     if "giong" in m:
         ca.append(("phu-de-nghe (tiếng Anh)", ["phu-de", s(m["giong"]), "--ngon-ngu", "en", "--mo-hinh", "nhanh"],
                    kt_file(".srt", ".txt"), 900, False))
+    # Ca kiểm thử của lệnh mở rộng: scripts/kiem_thu_them/<tên>.py có hàm ca(m, kt) -> list[tuple]
+    import importlib.util
+    for f in sorted((Path(__file__).parent / "kiem_thu_them").glob("*.py")):
+        spec = importlib.util.spec_from_file_location(f"kiem_thu_them_{f.stem}", f)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        ca += mod.ca(m, {"video": kt_video, "anh": kt_anh, "file": kt_file})
     return ca
 
 

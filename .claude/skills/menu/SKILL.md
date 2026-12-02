@@ -20,7 +20,8 @@ Chào bạn 👋 Mình là trợ lý sáng tạo. Bạn chỉ cần nói việc 
   • "Đổi sang video dọc cho TikTok"        • "Thêm nhạc nền / logo / chữ"
   • "Nén nhẹ để gửi Zalo"                  • "Làm GIF từ đoạn này"
   • "Cắt livestream thành 5 clip TikTok"   • "Bỏ khoảng lặng video nói chuyện"
-  • "Làm video giống video mẫu này"
+  • "Làm video giống video mẫu này"        • "Edit theo trend TikTok cho cuốn"
+  • "Chia đôi trước – sau / chỉnh màu"     • "Ghép video theo nhịp nhạc"
 💬 PHỤ ĐỀ
   • "Làm phụ đề tiếng Việt cho video"      • "Chép lời video thành văn bản"
 🖼️ ẢNH

@@ -131,16 +131,36 @@ def ve_khoi_chu(text: str, rong_toi_da: int, co_chu: int, mau=(255, 255, 255), v
 
 
 VI_TRI = ["tren", "giua", "duoi", "trai", "phai", "tren-trai", "tren-phai", "duoi-trai", "duoi-phai"]
+VUNG_AN_TOAN = ["chung", "tiktok", "khong"]
 
 
-def toa_do(W: int, H: int, w: int, h: int, vi_tri: str, le: int) -> tuple[int, int]:
+def them_vung_an_toan(p) -> None:
+    p.add_argument("--vung-an-toan", choices=VUNG_AN_TOAN, default="chung",
+                   help="khung dọc: chừa chỗ cho nút/giỏ hàng TikTok, Reels, Shorts — khong = như cũ")
+
+
+def dung_vung_an_toan(W: int, H: int, che_do: str) -> bool:
+    return H >= W * 1.5 and che_do != "khong"
+
+
+def le_an_toan(W: int, H: int, che_do: str, le_cu: int) -> tuple[int, int, int, int]:
+    """Lề trên, dưới, trái, phải tính theo khung video đầu ra."""
+    if not dung_vung_an_toan(W, H, che_do):
+        return (le_cu,) * 4
+    if che_do == "tiktok":
+        return round(H * 0.125), round(H * 0.25), round(W * 0.06), round(W * 0.15)
+    return round(H * 0.15), round(H * 0.35), round(W * 0.08), round(W * 0.18)
+
+
+def toa_do(W: int, H: int, w: int, h: int, vi_tri: str, le: int, le4: tuple | None = None) -> tuple[int, int]:
     parts = vi_tri.lower().split("-")
     if vi_tri not in VI_TRI:
         raise LoiNguoiDung(f"Vị trí '{vi_tri}' không hợp lệ. Chọn: {', '.join(VI_TRI)}")
     ngang = next((p for p in parts if p in ("trai", "phai")), "giua")
     doc = next((p for p in parts if p in ("tren", "duoi")), "giua")
-    x = {"trai": le, "phai": W - w - le}.get(ngang, (W - w) // 2)
-    y = {"tren": le, "duoi": H - h - le}.get(doc, (H - h) // 2)
+    tren, duoi, trai, phai = le4 if le4 is not None else (le,) * 4
+    x = {"trai": trai, "phai": W - w - phai}.get(ngang, (W - w + trai - phai) // 2)
+    y = {"tren": tren, "duoi": H - h - duoi}.get(doc, (H - h) // 2)
     return max(0, x), max(0, y)
 
 

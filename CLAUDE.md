@@ -61,8 +61,8 @@ uv run python -m studio <lệnh> --help      # xem tùy chọn chi tiết
 |---|---|
 | Hệ thống | `kiem-tra`, `tai-mo-hinh`, `danh-sach`, `thong-tin <file/thư mục>`, `tim-file-moi`, `don-dep` |
 | Dự án | `du-an moi "<tên>" [file…] [--lay-hop-thu]`, `du-an them`, `du-an ds`, `du-an xem`, `du-an ghi "<dự án>" "<nội dung>"`, `du-an chot "<dự án>" <file> --ten "<nhãn>" [--ghi-chu "…"]` |
-| Video | `cat`, `ghep`, `khung` (9:16/16:9/1:1/4:5), `nen`, `toc-do`, `nhac`, `chuan-am`, `tat-tieng`, `tach-am`, `xoay`, `logo`, `chu`, `chen-canh` (B-roll đè hình, giữ tiếng), `khung-hinh`, `gif`, `anh-thanh-video` |
-| Phụ đề | `phu-de` (nghe → .srt + .txt, `--dot-vao` để đốt luôn), `dot-phu-de` (đốt .srt đã sửa) |
+| Video | `cat`, `ghep`, `khung` (9:16/16:9/1:1/4:5), `nen`, `toc-do`, `doi-nhip` (nhanh–chậm mượt trong 1 clip), `loc-mau` (7 kiểu màu cho video/ảnh), `zoom-nhan` (punch-in tại mốc), `thanh-tien-do`, `chia-doi` (so sánh A vs B có nhãn), `do-nhip` (đo BPM + mốc phách), `ghep-theo-nhip` (cắt clip khớp phách nhạc), `nhac`, `am-hieu-ung` / `tao-am` (SFX tự tổng hợp), `chuan-am`, `tat-tieng`, `tach-am`, `xoay`, `logo`, `chu`, `chen-canh` (B-roll đè hình, giữ tiếng), `khung-hinh`, `gif`, `anh-thanh-video` *(khung dọc mặc định bật `--vung-an-toan chung` cho `chu`, `logo`, `chia-doi`, `anh-thanh-video`, `phu-de`, `dot-phu-de`)* |
+| Phụ đề | `phu-de` (nghe → `.srt` + `.txt` + `.tu.json`, `--dot-vao` để đốt luôn), `dot-phu-de` (đốt `.srt` đã sửa; kiểu `tiktok`/`vang-dam`/`nen-mau`/`karaoke`…, `--tu-khoa`, `--mau-nhan`, `--mau-nen`, `--vung-an-toan`) |
 | Ảnh | `doi-co` (theo kênh: shopee, tiktok, youtube-thumbnail, facebook-post...), `xoa-nen`, `chu-anh`, `nen-anh`, `ghep-anh` (lưới / trước-sau), `doi-dinh-dang` (HEIC→JPG...) |
 | CapCut | `capcut-sao-luu` (luôn chạy trước khi sửa dự án CapCut) |
 | Công cụ thêm | `cong-cu ds`, `cong-cu cai <tên>`, `cong-cu chay <tên> …`, `cong-cu ban-sao animation-base <tên>` (onetake, lemo-opuscar, animation-base, gbro, hyperframes-goc) |
@@ -74,6 +74,7 @@ Các skill trong `.claude/skills/` hướng dẫn chi tiết từng loại việ
 | Người dùng muốn | Skill | Công cụ |
 |---|---|---|
 | Sửa video quay thật, ảnh thật | `sua-video`, `sua-anh`, `phu-de` | `studio` (ffmpeg) — luôn ưu tiên, nhẹ nhất |
+| Edit "theo trend TikTok", "cho cuốn", theo phong cách riêng của shop (bán hàng, review, vlog, sự kiện) | `phong-cach-edit` (7 công thức chữ ký TTOMORROW, sổ tay `04-THU-VIEN-PROMPT/phong-cach-edit-tiktok.md`) | `studio` + skill phối hợp khi cần |
 | Video từ vài tấm ảnh | `video-tu-anh` | `studio anh-thanh-video` |
 | Video động 1 cái: chữ chạy, intro logo, quảng cáo khuyến mãi, 3D xoay nhẹ; làm video giống video mẫu | `video-dong-html` | HyperFrames + GSAP + three.js (mặc định cho đồ họa chuyển động) |
 | Nhiều video cùng mẫu từ bảng dữ liệu (mỗi sản phẩm 1 video), mẫu thương hiệu dùng lại | `video-remotion` | Remotion — **nhắc giấy phép 1 lần**: công ty từ 4 người phải mua |
